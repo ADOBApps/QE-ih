@@ -1,0 +1,37 @@
+%YAML 1.2
+---
+name: Quantum ESPRESSO Output
+file_extensions: [out, output, pwout]
+scope: text.qe.output
+
+contexts:
+  main:
+    # Important sections
+    - match: '^\s*Program\s+\w+\s+v\.\d+\.\d+'
+      scope: keyword.control.program.qe
+    - match: '^\s*bravais-lattice index\s*=\s*\d+'
+      scope: constant.numeric.qe
+    - match: '^\s*lattice parameter \(alat\)\s*=\s*[\d\.]+\s*'
+      scope: constant.numeric.float.qe
+    - match: '^\s*crystal axes:'
+      scope: entity.name.section.qe
+    - match: '^\s*number of atoms/cell\s*=\s*\d+'
+      scope: constant.numeric.integer.qe
+    - match: '^\s*number of atomic types\s*=\s*\d+'
+      scope: constant.numeric.integer.qe
+    - match: '^\s*kinetic-energy cutoff\s*=\s*[\d\.]+\s*Ry'
+      scope: constant.numeric.float.qe
+    - match: '^\s*charge density cutoff\s*=\s*[\d\.]+\s*Ry'
+      scope: constant.numeric.float.qe
+    - match: '^\s*End of self-consistent calculation'
+      scope: keyword.control.scf.qe
+    - match: '!\s*total energy\s*=\s*[\d\-\.]+\s*Ry'
+      scope: constant.numeric.float.qe.highlight
+    - match: '^\s*Final energy\s*=\s*[\d\-\.]+\s*Ry'
+      scope: constant.numeric.float.qe.highlight
+    - match: '^\s*Forces acting on atoms \(Ry/au\):'
+      scope: entity.name.section.forces.qe
+    - match: '^\s*Total force\s*=\s*[\d\.]+\s*T'
+      scope: constant.numeric.float.qe
+    - match: '^\s*Pressure\s*=\s*[\d\-\.]+\s*kbar'
+      scope: constant.numeric.float.qe

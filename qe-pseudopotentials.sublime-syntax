@@ -1,0 +1,14 @@
+%YAML 1.2
+---
+name: Quantum ESPRESSO Pseudopotential
+file_extensions: [upf, UPF]
+scope: text.qe.upf
+
+contexts:
+  main:
+    - match: '<UPF version="[^"]*">'
+      scope: keyword.control.upf
+    - match: '\b(PP_INFO|PP_HEADER|PP_MESH|PP_R|PP_RAB|PP_LOCAL|PP_NONLOCAL|PP_PSWFC|PP_RHOATOM|PP_SPIN_ORB|PP_PAW|PP_GIPAW|PP_ADDINFO)\b'
+      scope: entity.name.tag.upf
+    - match: '\b(element|pseudo_type|relativistic|is_ultrasoft|is_paw|is_coulomb|has_so|has_wfc|has_gipaw|core_correction|functional|z_valence|total_psenergy|wfc_cutoff|rho_cutoff|l_max|l_local|mesh_size|number_of_wfc|number_of_proj|wavefunctions|beta|dij|augmentation|ae_rho|ps_rho|paw_data)\b'
+      scope: variable.parameter.upf

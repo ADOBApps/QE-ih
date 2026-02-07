@@ -1,0 +1,16 @@
+<snippet>
+    <content><![CDATA[&${1:CONTROL}
+    calculation = '${2|scf,nscf,bands,relax,md,vc-relax,vc-md|}'
+    prefix = '${3:prefix}'
+    outdir = '${4:./tmp}'
+    pseudo_dir = '${5:./pseudo}'
+    verbosity = '${6|high,low,default|}'
+    etot_conv_thr = ${7:1.0D-4}
+    forc_conv_thr = ${8:1.0D-3}
+    nstep = ${9:100}
+/
+]]></content>
+    <tabTrigger>namelist</tabTrigger>
+    <scope>text.qe</scope>
+    <description>Quantum ESPRESSO namelist</description>
+</snippet>

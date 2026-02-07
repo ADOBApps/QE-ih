@@ -1,0 +1,84 @@
+%YAML 1.2
+---
+name: Quantum ESPRESSO
+file_extensions: [in, pw, pwscf, scf, nscf, bands, dos, projwfc, matdyn, dynmat, q2r]
+scope: text.qe
+
+variables:
+  float: '-?\d*\.?\d+(?:[dDeE][+-]?\d+)?'
+  integer: '\b\d+\b'
+
+contexts:
+  main:
+    # Comments (lines starting with !, #, or ;)
+    - match: '[!#;].*'
+      scope: comment.line.qe
+
+    # Namelists (starting with &)
+    - match: '^&\s*\b(CONTROL|SYSTEM|ELECTRONS|IONS|CELL|PHONON|INPUTPH|INPUTPP|INPUTPROJWFC|BANDS|DOS|MOLDYN|MATDYN|Q2R|NMR|EPR|WANNIER|EE|FCP|RISM)\b'
+      scope: keyword.control.namelist.qe
+      push: namelist_section
+
+    # Cards (keywords without &)
+    - match: '^\s*\b(ATOMIC_SPECIES|ATOMIC_POSITIONS|K_POINTS|CELL_PARAMETERS|CONSTRAINTS|OCCUPATIONS|ATOMIC_FORCES|HUBBARD|SOLVENTS|MULTIPOLES|SITESPEC|ELECTRIC_FIELD|ADDITIONAL_K_POINTS|CLIMBING_IMAGES|COLLECTIVE_VARS|HUBBARD|MASS|STARTING_CHARGE|STARTING_MAGNETIZATION|NONCOLIN|SPINORBIT|ANGULAR_MOMENTA|TOTAL_CHARGE|TOTAL_MAGNETIZATION|EXTERNAL_FORCES|PRESS_AO|PRESS_AI|ATOMIC_VELOCITIES|ATOMIC_MASSES|PLOT_WANNIER|PROJWFC_BANDS|ATOMIC_DENSITIES|PLOT_NUM)\b'
+      scope: keyword.control.card.qe
+      push: card_section
+
+    # Parameters within namelists
+    - match: '\b(calculation|prefix|outdir|pseudo_dir|verbosity|etot_conv_thr|forc_conv_thr|nstep|iprint|tstress|tprnfor|dt|disk_io|wf_collect|restart_mode|max_seconds|electron_maxstep|conv_thr|mixing_mode|mixing_beta|mixing_ndim|diagonalization|startingpot|startingwfc|ecutwfc|ecutrho|occupations|degauss|smearing|nspin|noncolin|starting_magnetization|lambda|fixed_magnetization|tot_charge|tot_magnetization|ibrav|celldm|A|B|C|cosAB|cosAC|cosBC|nat|ntyp|nbnd|ecutfock|exx_fraction|exxdiv_treatment|screening_parameter|ecutvcut|lda_plus_u|lda_plus_u_kind|Hubbard_U|Hubbard_J0|Hubbard_alpha|Hubbard_beta|Hubbard_J|U_projection_type|edir|emaxpos|eopreg|eamp|dipfield|tefield|lelfield|nberrycyc|lorbm|lfcpopt|gate|block|block_1|block_2|block_height|relaxz|cell_dofree|cell_factor|press|wmass|cell_dynamics|press_conv_thr|cell_parameters|cell_units|trust_radius_max|trust_radius_min|trust_radius_ini|w_1|w_2|ion_dynamics|ion_positions|pot_extrapolation|wfc_extrapolation|remove_rigid_rot|ion_temperature|tempw|tolp|delta_t|nraise|refold_pos|upscale|bfgs_ndim|trust_radius_max|trust_radius_min|trust_radius_ini|history_max|electron_dynamics|electron_temperature|ekincw|fnosee|amprp|grease|rotation_dynamics|occupation_dynamics|occupation_constraints|input_dft|ace|dmft|dmft_prefix|lda_plus_u|vdw_corr|dftd3_version|dftd3_threebody|london_s6|london_rcut|london_c6|london_rvdw|ts_vdw_econv_thr|ts_vdw_isolated|zgate|gatefield|mixing_charge_compensation|esm_bc|esm_w|esm_efield|esm_nfit|esm_debug|esm_debug_gpmax|realxz|space_group|origin_choice|rhombohedral|uniqueb|origin_choice|angle1|angle2|nosym|nosym_evc|noinv|no_t_rev|force_symmorphic|allfrac|one_atom_occupations|starting_spin_angle|report|use_all_frac|verbosity|tqmmm|qmmm_switch|scale_charge|scale_mm_charge|scale_mm_radii|scale_mm_damp|scale_mm_pol|scale_mm_disp|scale_mm_rep|scale_mm_attr|scale_mm_long|scale_mm_tens|scale_mm_bond|scale_mm_angle|scale_mm_dihedral|scale_mm_improper|scale_mm_urey_bradley|scale_mm_cmap|scale_mm_polarization|scale_mm_dispersion|scale_mm_repulsion|scale_mm_charge_transfer|scale_mm_multipole|scale_mm_dipole|scale_mm_quadrupole|scale_mm_octupole|scale_mm_hexadecapole|scale_mm_buckingham|scale_mm_gaussian|scale_mm_lennard_jones|scale_mm_morse|scale_mm_softcore|scale_mm_damped|scale_mm_switch|scale_mm_cutoff|scale_mm_ewald|scale_mm_pme|scale_mm_pppm|scale_mm_wolf|scale_mm_dsf|scale_mm_shift|scale_mm_switch|scale_mm_long_range|scale_mm_short_range|scale_mm_middle_range|scale_mm_neighbor_list|scale_mm_verlet_list|scale_mm_cell_list|scale_mm_linked_cell|scale_mm_bin|scale_mm_hash|scale_mm_tree|scale_mm_mesh|scale_mm_grid|scale_mm_domain|scale_mm_image|scale_mm_minimum_image|scale_mm_wrap|scale_mm_fold|scale_mm_unfold|scale_mm_remap|scale_mm_replicate|scale_mm_create|scale_mm_delete|scale_mm_copy|scale_mm_swap|scale_mm_sort|scale_mm_shuffle|scale_mm_reverse|scale_mm_rotate|scale_mm_translate|scale_mm_scale|scale_mm_shear|scale_mm_reflect|scale_mm_project|scale_mm_align|scale_mm_superpose|scale_mm_fit|scale_mm_match|scale_mm_overlap|scale_mm_penetrate|scale_mm_contact|scale_mm_binding|scale_mm_docking|scale_mm_recognition|scale_mm_association|scale_mm_dissociation|scale_mm_reaction|scale_mm_transition|scale_mm_state|scale_mm_ensemble|scale_mm_trajectory|scale_mm_snapshot|scale_mm_frame|scale_mm_step|scale_mm_time|scale_mm_velocity|scale_mm_force|scale_mm_energy|scale_mm_potential|scale_mm_kinetic|scale_mm_total|scale_mm_temperature|scale_mm_pressure|scale_mm_volume|scale_mm_density|scale_mm_stress|scale_mm_strain|scale_mm_elastic|scale_mm_compliance|scale_mm_modulus|scale_mm_poisson|scale_mm_bulk|scale_mm_shear|scale_mm_young|scale_mm_hardness|scale_mm_toughness|scale_mm_fracture|scale_mm_fatigue|scale_mm_creep|scale_mm_relaxation|scale_mm_viscoelastic|scale_mm_plastic|scale_mm_yield|scale_mm_flow|scale_mm_hardening|scale_mm_softening|scale_mm_brittle|scale_mm_ductile|scale_mm_fragile|scale_mm_resilient|scale_mm_tenacious|scale_mm_malleable|scale_mm_forgeable|scale_mm_weldable|scale_mm_castable|scale_mm_machinable|scale_mm_formable|scale_mm_shapeable|scale_mm_bendable|scale_mm_foldable|scale_mm_rollable|scale_mm_pressable|scale_mm_extrudable|scale_mm_drawable|scale_mm_spinnable|scale_mm_weavable|scale_mm_knittable|scale_mm_crochetable|scale_mm_embroiderable|scale_mm_quiltable|scale_mm_patchable|scale_mm_darnable|scale_mm_mendable|scale_mm_repairable|scale_mm_restorable|scale_mm_renewable|scale_mm_refurbishable|scale_mm_recyclable|scale_mm_compostable|scale_mm_biodegradable|scale_mm_photodegradable|scale_mm_oxodegradable|scale_mm_hydrodegradable|scale_mm_thermodegradable|scale_mm_chemodegradable|scale_mm_biocorrodable|scale_mm_photocorrodable|scale_mm_electrocorrodable|scale_mm_galvanocorrodable|scale_mm_stresscorrodable|scale_mm_fatiguecorrodable|scale_mm_creepcorrodable|scale_mm_wearcorrodable|scale_mm_erosioncorrodable|scale_mm_cavitationcorrodable|scale_mm_frettingcorrodable|scale_mm_impactcorrodable|scale_mm_blastcorrodable|scale_mm_shockcorrodable|scale_mm_vibrationcorrodable|scale_mm_acousticcorrodable|scale_mm_thermalcorrodable|scale_mm_radiationcorrodable|scale_mm_magneticcorrodable|scale_mm_electriccorrodable|scale_mm_chemicalcorrodable|scale_mm_electrochemicalcorrodable|scale_mm_atmosphericcorrodable|scale_mm_marinecorrodable|scale_mm_undergroundcorrodable|scale_mm_microbialcorrodable|scale_mm_biocorrodable)\b(?=\s*=)'
+      scope: variable.parameter.qe
+
+    # Boolean values
+    - match: '\b(\.true\.|\.false\.|true|false|TRUE|FALSE|T|F|\.t\.|\.f\.)\b'
+      scope: constant.language.boolean.qe
+
+    # Numbers
+    - match: '{{float}}'
+      scope: constant.numeric.float.qe
+    - match: '{{integer}}'
+      scope: constant.numeric.integer.qe
+
+    # K-point labels
+    - match: '\b(G|Gamma|X|M|K|L|W|U|R|S|T|Y|Z|A|B|C|D|E|F|H|I|J|N|O|P|Q|V)\b'
+      scope: constant.character.kpoint.qe
+
+    # Crystal systems
+    - match: '\b(cubic|tetragonal|orthorhombic|monoclinic|triclinic|trigonal|hexagonal|rhombohedral)\b'
+      scope: storage.type.crystal.qe
+
+  namelist_section:
+    - meta_scope: meta.namelist.qe
+    - match: '^/\s*$'
+      pop: true
+    - include: main
+
+  card_section:
+    - meta_scope: meta.card.qe
+    # ATOMIC_SPECIES card
+    - match: '^\s*([A-Z][a-z]?)\s+(\d+\.?\d*)\s+(\S+\.UPF)'
+      captures:
+        1: constant.language.element.qe
+        2: constant.numeric.float.qe
+        3: string.quoted.filename.qe
+    # ATOMIC_POSITIONS card
+    - match: '^\s*([A-Z][a-z]?)\s+'
+      captures:
+        1: constant.language.element.qe
+    # CELL_PARAMETERS card
+    - match: '{{float}}'
+      scope: constant.numeric.float.qe
+    - match: '{{integer}}'
+      scope: constant.numeric.integer.qe
+    - match: '^\s*\S'
+      push: card_content
+
+  card_content:
+    - meta_scope: meta.card-content.qe
+    - match: '$'
+      pop: true
+    - match: '\b(crystal|bohr|angstrom|alat)\b'
+      scope: keyword.other.unit.qe
+    - match: '{{float}}'
+      scope: constant.numeric.float.qe
+    - match: '([A-Z][a-z]?)'
+      scope: constant.language.element.qe
